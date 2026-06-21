@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdict — Customer Voice Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="masthead">
+    <div class="eyebrow">Customer Voice Intelligence</div>
+    <h1>Verdict</h1>
+    <div class="tagline">What your customers are really saying, read in seconds</div>
+</div>
+
+<div class="container">
+
+    <div class="section-label">The Review</div>
+    <textarea id="reviewInput" placeholder='Paste a customer review here — e.g. "The quality is excellent, but the size was completely wrong..."'></textarea>
+
+    <div class="examples">
+        <span class="examples-label">Try</span>
+        <span class="example-chip" onclick="fillExample(this)">Runs small but gorgeous fabric</span>
+        <span class="example-chip" onclick="fillExample(this)">Fell apart after one wash</span>
+        <span class="example-chip" onclick="fillExample(this)">Exactly as pictured, perfect fit</span>
+    </div>
+
+    <button id="predictBtn" onclick="predictSentiment()">Read the Verdict</button>
+
+    <div id="warningBox" class="warning" style="display:none;"></div>
+
+    <div id="resultArea" style="display:none;">
+
+        <div class="verdict-card">
+            <div class="verdict-label">The Verdict</div>
+            <div id="verdictWord" class="verdict-word"></div>
+            <div id="verdictConfidence" class="verdict-confidence"></div>
+        </div>
+
+        <div class="section-label">Full Breakdown</div>
+        <div id="probBreakdown"></div>
+
+        <hr class="thin-rule">
+
+        <details id="howItRead">
+            <summary>How the model read this review</summary>
+            <p><strong>Original text</strong></p>
+            <p id="originalTextShown"></p>
+            <p><strong>Cleaned text the model actually saw</strong></p>
+            <code id="cleanedTextShown"></code>
+        </details>
+
+    </div>
+
+</div>
+
+<div class="sidebar-info">
+    <h2>About Verdict</h2>
+    <p>Trained on <strong>23,486</strong> women's clothing reviews to read sentiment the way a product manager would — but instantly, at any scale.</p>
+    <hr>
+    <div class="stat-num">82.2%</div>
+    <p class="caption">Model accuracy on unseen reviews</p>
+    <hr>
+    <p><strong>How it reads a review</strong></p>
+    <ol>
+        <li>Strips noise — punctuation, HTML, casing</li>
+        <li>Reduces words to their root form</li>
+        <li>Weighs word patterns via TF-IDF</li>
+        <li>Classifies with Logistic Regression</li>
+    </ol>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

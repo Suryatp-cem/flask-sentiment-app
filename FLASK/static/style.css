@@ -1,0 +1,282 @@
+:root {
+    --cream: #F7F3EC;
+    --ink: #1C1A17;
+    --rust: #B5562D;
+    --sage: #5C6B57;
+    --line: #DCD4C6;
+    --muted: #6B645A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    padding-bottom: 4rem;
+}
+
+/* ── Masthead ───────────────────────────────────────────── */
+.masthead {
+    text-align: center;
+    padding: 3rem 1rem 1.6rem 1rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2.2rem;
+}
+.masthead .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+.masthead h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 3.4rem;
+    letter-spacing: -0.01em;
+    margin: 0;
+    line-height: 1;
+}
+.masthead .tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+    margin-top: 1.6rem;
+}
+
+/* ── Textarea ───────────────────────────────────────────── */
+textarea {
+    width: 100%;
+    min-height: 130px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    padding: 1rem;
+    resize: vertical;
+}
+textarea:focus {
+    outline: none;
+    border-color: var(--rust);
+    box-shadow: 0 0 0 1px var(--rust);
+}
+
+/* ── Example chips ──────────────────────────────────────── */
+.examples {
+    margin: 0.8rem 0 1.4rem 0;
+}
+.examples-label {
+    font-size: 0.72rem;
+    color: #999186;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-right: 0.5rem;
+}
+.example-chip {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+.example-chip:hover {
+    border-color: var(--rust);
+    color: var(--rust);
+}
+
+/* ── Button ─────────────────────────────────────────────── */
+button#predictBtn {
+    background-color: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 2px;
+    padding: 0.7rem 1.8rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+button#predictBtn:hover {
+    background-color: var(--rust);
+}
+button#predictBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ── Warning ────────────────────────────────────────────── */
+.warning {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    background: #FBEFE8;
+    border: 1px solid var(--clay, #C9806A);
+    color: var(--rust);
+    font-size: 0.88rem;
+    border-radius: 2px;
+}
+
+/* ── Verdict card ───────────────────────────────────────── */
+.verdict-card {
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    padding: 2.4rem 2rem;
+    text-align: center;
+    margin: 1.6rem 0;
+}
+.verdict-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #999186;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+.verdict-word {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+.verdict-word.positive { color: var(--sage); }
+.verdict-word.negative { color: var(--rust); }
+.verdict-word.neutral  { color: #8A7F6E; }
+
+.verdict-confidence {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* ── Probability bars ───────────────────────────────────── */
+.prob-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.55rem;
+}
+.prob-name {
+    font-size: 0.78rem;
+    width: 70px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+}
+.prob-track {
+    flex: 1;
+    height: 7px;
+    background: #EAE3D6;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.prob-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+.prob-fill.positive { background: var(--sage); }
+.prob-fill.negative { background: var(--rust); }
+.prob-fill.neutral  { background: #B5AC9C; }
+.prob-pct {
+    font-size: 0.78rem;
+    color: var(--muted);
+    width: 42px;
+    text-align: right;
+}
+
+/* ── Misc ───────────────────────────────────────────────── */
+.thin-rule {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2.2rem 0;
+}
+
+details {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+}
+code {
+    display: block;
+    background: #EFE9DC;
+    padding: 0.6rem;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    word-wrap: break-word;
+}
+
+/* ── Sidebar info (stacked below on simple layout) ───────── */
+.sidebar-info {
+    max-width: 640px;
+    margin: 3rem auto 0 auto;
+    padding: 1.6rem 1.5rem;
+    background: #EFE9DC;
+    border: 1px solid var(--line);
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+.sidebar-info h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-top: 0;
+}
+.sidebar-info hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 1rem 0;
+}
+.sidebar-info .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--rust);
+}
+.sidebar-info .caption {
+    font-size: 0.78rem;
+    color: #999186;
+}
+.sidebar-info ol {
+    padding-left: 1.2rem;
+}
+
+@media (max-width: 600px) {
+    .masthead h1 { font-size: 2.4rem; }
+}
